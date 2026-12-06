@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#090d18">
+<title>VOICE//LAB — Live Voice Studio</title>
+<style>
+:root{color-scheme:dark;--bg:#090d18;--panel:#111a2b;--panel2:#172238;--line:#263652;--muted:#91a1bb;--text:#f4f7ff;--a:#8d7cff;--b:#43d9c5;--danger:#ff647c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 75% -10%,#34245e 0,transparent 42%),radial-gradient(ellipse at 0% 50%,#102b3c 0,transparent 36%),var(--bg);color:var(--text);font:15px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(980px,100%);margin:auto;padding:22px 15px 48px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:6px 0 22px}.brand{display:flex;align-items:center;gap:13px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(140deg,var(--a),#46c9e8);display:grid;place-items:center;font-size:23px;box-shadow:0 8px 30px #7164ff44}h1{font-size:clamp(24px,5vw,34px);line-height:1;margin:0;letter-spacing:-1.1px}.sub{color:var(--muted);font-size:13px;margin:6px 0 0}.livepill{border:1px solid #33425e;background:#101a2b;border-radius:99px;padding:7px 11px;color:#aab8d0;font-size:11px;font-weight:800;letter-spacing:.1em;white-space:nowrap}.livepill.on{color:#63e8b6;border-color:#24634e;background:#0d281f}
+.panel{background:linear-gradient(145deg,#141f33f5,#101827f5);border:1px solid var(--line);border-radius:20px;padding:17px;margin:13px 0;box-shadow:0 14px 42px #0003}.hero{display:grid;grid-template-columns:1fr;gap:15px}.statusrow{display:flex;align-items:center;gap:9px;color:#b9c6dc;font-size:13px}.dot{width:9px;height:9px;border-radius:50%;background:#69758c}.dot.on{background:#45e0a9;box-shadow:0 0 13px #45e0a9}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.btn{border:1px solid transparent;border-radius:13px;padding:13px 15px;font-weight:800;font-size:14px;cursor:pointer;color:white;transition:.15s}.btn:active{transform:scale(.985)}.primary{background:linear-gradient(110deg,#8978ff,#587df5);box-shadow:0 8px 25px #7164ff35}.secondary{background:#26334c;border-color:#364764}.btn:disabled{opacity:.42;cursor:not-allowed}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.mini{background:#1b2940;border:1px solid #31425e;color:#dce6f8;border-radius:10px;padding:8px 11px;font-weight:700;font-size:12px}.mini.active{border-color:var(--b);color:var(--b);background:#102b2b}
+.viz{height:88px;border-radius:13px;background:#091322;border:1px solid #22314a;overflow:hidden;position:relative}.viz canvas{width:100%;height:100%;display:block}.meters{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.meterlabel{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin-bottom:5px}.bar{height:7px;background:#26344c;border-radius:99px;overflow:hidden}.bar>i{display:block;width:0;height:100%;border-radius:99px;background:linear-gradient(90deg,#4dd6b6,#9d8aff,#ffbd69)}
+.sectionhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:13px}.sectionhead h2{font-size:15px;margin:0;letter-spacing:.01em}.eyebrow{color:#7e91af;font-size:10px;font-weight:900;letter-spacing:.15em;text-transform:uppercase}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.preset{border:1px solid #2a3a55;background:#17243a;color:var(--text);border-radius:13px;padding:12px;text-align:left;min-height:72px;cursor:pointer;position:relative}.preset strong{display:block;font-size:13px}.preset small{display:block;color:#9eacc3;font-size:11px;margin-top:3px}.preset.active{border-color:#9b8cff;background:linear-gradient(145deg,#2b2851,#1b2c47);box-shadow:inset 0 0 0 1px #8d7cff66}.preset.active:after{content:"✓";position:absolute;right:10px;top:9px;color:#c2baff;font-weight:900;font-size:12px}
+.tabs{display:flex;gap:7px;overflow:auto;padding-bottom:9px;margin-bottom:5px}.tab{white-space:nowrap;border:1px solid #2b3a54;background:#142035;color:#aebbd0;border-radius:99px;padding:8px 12px;font-size:12px;font-weight:750}.tab.active{background:#29254a;color:#d8d1ff;border-color:#897bff}
+.controlgrid{display:grid;grid-template-columns:1fr;gap:14px}.control{padding:12px;border:1px solid #263650;border-radius:13px;background:#0f192a}.controltop{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;font-weight:750}.value{color:#b7aaff;font-variant-numeric:tabular-nums}input[type=range]{width:100%;accent-color:#9b8cff;margin:13px 0 2px}.hint{font-size:11px;color:#8293ad;margin-top:5px}
+.switchrow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid #24324a}.switchrow:last-child{border:0}.switchrow strong{display:block;font-size:12px}.switchrow small{display:block;color:var(--muted);font-size:11px;margin-top:2px}.switch{appearance:none;width:42px;height:24px;border-radius:99px;background:#35445d;position:relative;cursor:pointer;flex:none;transition:.2s}.switch:before{content:"";position:absolute;width:18px;height:18px;left:3px;top:3px;background:white;border-radius:50%;transition:.2s}.switch:checked{background:#7568ef}.switch:checked:before{transform:translateX(18px)}
+.note{color:#93a3bd;font-size:12px;line-height:1.55}.warning{color:#ffcf87}.foot{text-align:center;color:#71829d;font-size:11px;margin:18px 0}.tag{border:1px solid #354560;border-radius:99px;padding:4px 8px;font-size:10px;color:#aebbd0}
+@media(min-width:650px){main{padding:28px 22px 55px}.hero{grid-template-columns:1.1fr .9fr;align-items:center}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.controlgrid{grid-template-columns:1fr 1fr}.panel{padding:20px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">🎙</div><div><h1>VOICE<span style="color:#a99cff">//LAB</span></h1><p class="sub">Live voice processing · local audio engine</p></div></div><div id="livePill" class="livepill">● STANDBY</div></header>
+
+<section class="panel">
+ <div class="hero">
+  <div>
+   <div class="statusrow"><span id="dot" class="dot"></span><span id="status">Microphone not connected</span></div>
+   <div class="actions" style="margin-top:14px"><button id="start" class="btn primary">▶ Start studio</button><button id="stop" class="btn secondary" disabled>■ Stop</button></div>
+   <div class="toolbar"><button id="bypass" class="mini">Effect bypass: OFF</button><button id="mute" class="mini">Output: ON</button><button id="reset" class="mini">↺ Reset sound</button></div>
+   <p id="message" class="note" aria-live="polite">Tap Start and allow microphone access. Use headphones to prevent feedback. Audio is processed in this browser.</p>
+  </div>
+  <div><div class="eyebrow" style="margin:0 0 8px">Live input waveform</div><div class="viz"><canvas id="wave"></canvas></div>
+   <div class="meters"><div><div class="meterlabel"><span>INPUT</span><b id="inText">0%</b></div><div class="bar"><i id="inBar"></i></div></div><div><div class="meterlabel"><span>OUTPUT</span><b id="outText">0%</b></div><div class="bar"><i id="outBar"></i></div></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="sectionhead"><h2>Voice profiles</h2><span class="tag">18 CHARACTER TONES</span></div>
+ <div class="tabs" id="categories"><button class="tab active" data-cat="all">All</button><button class="tab" data-cat="natural">Natural</button><button class="tab" data-cat="character">Character</button><button class="tab" data-cat="broadcast">Studio / Radio</button><button class="tab" data-cat="gender">Voice styles</button><button class="tab" data-cat="fx">Creative FX</button></div>
+ <div class="grid" id="presets">
+  <button class="preset active" data-preset="clean" data-cat="natural"><strong>🎙 Clean</strong><small>Transparent, balanced sound</small></button>
+  <button class="preset" data-preset="warm" data-cat="natural"><strong>☀ Warm</strong><small>Full low-mid body</small></button>
+  <button class="preset" data-preset="bright" data-cat="natural"><strong>✨ Clear</strong><small>Presence and articulation</small></button>
+  <button class="preset" data-preset="deep" data-cat="character"><strong>🌑 Deep narrator</strong><small>Dark, bass-forward colour</small></button>
+  <button class="preset" data-preset="light" data-cat="character"><strong>🫧 Light / airy</strong><small>Bright and delicate tone</small></button>
+  <button class="preset" data-preset="mature" data-cat="character"><strong>🎧 Rich / mature</strong><small>Rounded, fuller mids</small></button>
+  <button class="preset" data-preset="soft" data-cat="character"><strong>🍃 Soft voice</strong><small>Gentle high-frequency roll-off</small></button>
+  <button class="preset" data-preset="broadcast" data-cat="broadcast"><strong>📻 Broadcaster</strong><small>Forward, polished presence</small></button>
+  <button class="preset" data-preset="podcast" data-cat="broadcast"><strong>🎤 Podcast</strong><small>Warm speech focus</small></button>
+  <button class="preset" data-preset="phone" data-cat="broadcast"><strong>☎ Telephone</strong><small>Narrow-band communication</small></button>
+  <button class="preset" data-preset="robot" data-cat="fx"><strong>🤖 Robot</strong><small>Ring-modulated effect</small></button>
+  <button class="preset" data-preset="echo" data-cat="fx"><strong>🌌 Space echo</strong><small>Delay and ambience</small></button>
+  <button class="preset" data-preset="femsoft" data-cat="gender"><strong>♀ Feminine · soft</strong><small>Light, softened spectral colour</small></button>
+  <button class="preset" data-preset="femclear" data-cat="gender"><strong>♀ Feminine · clear</strong><small>Bright presence and lighter lows</small></button>
+  <button class="preset" data-preset="femwarm" data-cat="gender"><strong>♀ Feminine · warm</strong><small>Warm, smooth upper-mid tone</small></button>
+  <button class="preset" data-preset="mascdeep" data-cat="gender"><strong>♂ Masculine · deep</strong><small>Lower, fuller spectral colour</small></button>
+  <button class="preset" data-preset="androgynous" data-cat="gender"><strong>◈ Androgynous</strong><small>Balanced, neutral tone shaping</small></button>
+  <button class="preset" data-preset="cartoon" data-cat="gender"><strong>🎭 Character voice</strong><small>Bright, playful radio-style colour</small></button>
+ </div>
+ <p class="note" style="margin-bottom:0">The added feminine/masculine options are tone-shaping presets, not true gender conversion. They do not change vocal anatomy, pitch range, identity, or spoken pronunciation. Genuine live voice conversion requires a dedicated AI voice-conversion model.</p>
+</section>
+
+<section class="panel">
+ <div class="sectionhead"><h2>Accent & tone colour</h2><span class="tag">EQUALIZER ONLY</span></div>
+ <div class="grid" id="accents">
+  <button class="preset active" data-accent="neutral"><strong>🌐 Neutral</strong><small>Flat colour</small></button>
+  <button class="preset" data-accent="uk"><strong>🇬🇧 UK-inspired</strong><small>Upper-mid emphasis</small></button>
+  <button class="preset" data-accent="us"><strong>🇺🇸 US-inspired</strong><small>Presence emphasis</small></button>
+  <button class="preset" data-accent="warm"><strong>🌅 Warm</strong><small>Rounded low end</small></button>
+  <button class="preset" data-accent="bright"><strong>💎 Bright</strong><small>Air and clarity</small></button>
+  <button class="preset" data-accent="dark"><strong>🌘 Dark</strong><small>Softened highs</small></button>
+ </div>
+ <p class="note warning" style="margin-bottom:0">Accent-style settings only change frequency balance. They cannot create a genuine British, American, German, Albanian, or other spoken accent.</p>
+</section>
+
+<section class="panel">
+ <div class="sectionhead"><h2>Advanced sound controls</h2><span class="tag">LIVE ADJUSTMENT</span></div>
+ <div class="controlgrid">
+  <div class="control"><div class="controltop"><label for="intensity">Profile strength</label><span class="value" id="intensityVal">80%</span></div><input id="intensity" type="range" min="0" max="100" value="80"><div class="hint">How strongly the selected profile shapes your sound</div></div>
+  <div class="control"><div class="controltop"><label for="micGain">Mic input gain</label><span class="value" id="micGainVal">+6 dB</span></div><input id="micGain" type="range" min="-12" max="18" value="6"><div class="hint">Raises or lowers the microphone signal before processing</div></div>
+  <div class="control"><div class="controltop"><label for="outputGain">Output level</label><span class="value" id="outputGainVal">80%</span></div><input id="outputGain" type="range" min="0" max="100" value="80"><div class="hint">Final listening volume — start low</div></div>
+  <div class="control"><div class="controltop"><label for="bass">Bass</label><span class="value" id="bassVal">0 dB</span></div><input id="bass" type="range" min="-12" max="12" value="0"></div>
+  <div class="control"><div class="controltop"><label for="treble">Treble</label><span class="value" id="trebleVal">0 dB</span></div><input id="treble" type="range" min="-12" max="12" value="0"></div>
+  <div class="control"><div class="controltop"><label for="fxMix">Creative FX mix</label><span class="value" id="fxMixVal">25%</span></div><input id="fxMix" type="range" min="0" max="100" value="25"><div class="hint">Amount of echo / robot effect where applicable</div></div>
+ </div>
+</section>
+
+<section class="panel">
+ <div class="sectionhead"><h2>Audio engine</h2><span class="tag">DEVICE SETTINGS</span></div>
+ <div class="switchrow"><div><strong>Noise suppression</strong><small>Browser microphone noise filtering</small></div><input id="noise" class="switch" type="checkbox" checked></div>
+ <div class="switchrow"><div><strong>Echo cancellation</strong><small>Helps reduce speaker-to-microphone feedback</small></div><input id="echoCancel" class="switch" type="checkbox" checked></div>
+ <div class="switchrow"><div><strong>Automatic mic level</strong><small>Browser automatic gain control</small></div><input id="autoGain" class="switch" type="checkbox"></div>
+ <p class="note" style="margin-bottom:0">Changing microphone processing options requires restarting the studio. Headphones are strongly recommended. Keep output volume moderate.</p>
+</section>
+
+<section class="panel">
+ <strong>What this version can and cannot do</strong>
+ <p class="note">VOICE//LAB processes your microphone locally using the browser's Web Audio engine. It includes feminine-style, masculine-style, and neutral tone presets alongside input/output gain, compression, EQ, live meters, waveform display, and effects.</p>
+ <p class="note">A browser page on iPad generally cannot replace the system microphone used by TikTok or another app. For live streaming, you need a supported audio-routing method. Genuine voice identity conversion, precise age transformation, and accent/pronunciation conversion require a dedicated AI voice-conversion system, not EQ filters.</p>
+ <p class="note">This page does not record or upload audio. Press Stop to disconnect the microphone.</p>
+</section>
+<div class="foot">VOICE//LAB · Built for iPad Safari and modern browsers · Microphone access requires HTTPS</div>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+let ctx=null,stream=null,source=null,raf=0,active=false,bypassed=false,muted=false;
+let nodes={},selected='clean',accent='neutral',lastMeter=0;
+const startBtn=$('start'),stopBtn=$('stop');
+const profiles={
+ clean:{hp:45,lp:18000,low:0,mid:0,high:0},
+ warm:{hp:45,lp:15000,low:4,mid:2,high:-2},
+ bright:{hp:75,lp:19000,low:-2,mid:2,high:5},
+ deep:{hp:45,lp:10500,low:9,mid:3,high:-6},
+ light:{hp:130,lp:19000,low:-5,mid:2,high:7},
+ mature:{hp:55,lp:13500,low:5,mid:4,high:-2},
+ soft:{hp:100,lp:8500,low:2,mid:1,high:-7},
+ broadcast:{hp:65,lp:16000,low:3,mid:5,high:3},
+ podcast:{hp:55,lp:14500,low:4,mid:4,high:1},
+ phone:{hp:300,lp:3400,low:0,mid:8,high:0},
+ robot:{hp:80,lp:12000,low:0,mid:2,high:3},
+ echo:{hp:55,lp:16000,low:1,mid:1,high:2},
+ femsoft:{hp:135,lp:17000,low:-5,mid:3,high:6},
+ femclear:{hp:115,lp:19000,low:-7,mid:5,high:8},
+ femwarm:{hp:100,lp:16500,low:-2,mid:5,high:3},
+ mascdeep:{hp:40,lp:9500,low:10,mid:4,high:-7},
+ androgynous:{hp:75,lp:16500,low:-1,mid:3,high:1},
+ cartoon:{hp:160,lp:18000,low:-5,mid:7,high:8}
+};
+const accents={neutral:[0,0,0],uk:[0,2,2],us:[1,2,1],warm:[3,1,-2],bright:[-1,1,4],dark:[2,0,-4]};
+const tracked=[];
+function track(node){tracked.push(node);return node}
+function disconnect(){tracked.forEach(n=>{try{n.disconnect()}catch(e){}});tracked.length=0;nodes={}}
+function setStatus(on,msg){$('dot').classList.toggle('on',on);$('status').textContent=msg;$('livePill').classList.toggle('on',on);$('livePill').textContent=on?'● LIVE':'● STANDBY';startBtn.disabled=on;stopBtn.disabled=!on}
+function makeImpulse(){
+ const length=Math.floor(ctx.sampleRate*1.25),buffer=ctx.createBuffer(2,length,ctx.sampleRate);
+ for(let c=0;c<2;c++){let d=buffer.getChannelData(c);for(let i=0;i<length;i++){let decay=Math.pow(1-i/length,3.2);d[i]=(Math.random()*2-1)*decay*.28}}
+ return buffer;
+}
+function build(){
+ if(!ctx||!source)return;
+ disconnect();
+ const input=track(ctx.createGain());input.gain.value=Math.pow(10,(+$('micGain').value)/20);source.connect(input);
+ const analyserIn=track(ctx.createAnalyser());analyserIn.fftSize=1024;input.connect(analyserIn);nodes.inAnalyser=analyserIn;
+ let current=input;
+ const p=profiles[selected],strength=+$('intensity').value/100;
+ function filter(type,freq,q,gain){const f=track(ctx.createBiquadFilter());f.type=type;f.frequency.value=freq;if(q)f.Q.value=q;if(gain!==undefined)f.gain.value=gain;current.connect(f);current=f;return f}
+ if(!bypassed){
+  filter('highpass',p.hp,.7);
+  filter('lowpass',p.lp,.7);
+  filter('lowshelf',180,0,p.low*strength);
+  filter('peaking',1050,1,p.mid*strength);
+  filter('highshelf',3500,0,p.high*strength);
+  const a=accents[accent];filter('lowshelf',220,0,a[0]*strength);filter('peaking',2400,1,a[1]*strength);filter('highshelf',5000,0,a[2]*strength);
+  filter('lowshelf',160,0,+$('bass').value);
+  filter('highshelf',4200,0,+$('treble').value);
+ }
+ // Parallel creative effect bus. Dry signal always remains available.
+ let dry=track(ctx.createGain()),wet=track(ctx.createGain()),sum=track(ctx.createGain());
+ current.connect(dry);dry.gain.value=1;
+ const mix=+$('fxMix').value/100;
+ if(!bypassed&&selected==='echo'){
+  const delay=track(ctx.createDelay(1));delay.delayTime.value=.22;
+  const feedback=track(ctx.createGain());feedback.gain.value=.24;
+  current.connect(delay);delay.connect(feedback);feedback.connect(delay);delay.connect(wet);wet.gain.value=mix*.75;
+ }else if(!bypassed&&selected==='robot'){
+  const osc=track(ctx.createOscillator());osc.frequency.value=65;osc.start();
+  const mod=track(ctx.createGain());mod.gain.value=0;osc.connect(mod.gain);
+  const ring=track(ctx.createGain());current.connect(ring);ring.gain.value=.55;
+  ring.connect(mod);mod.connect(wet);wet.gain.value=mix*.85;
+ }else{
+  const conv=track(ctx.createConvolver());conv.buffer=makeImpulse();current.connect(conv);conv.connect(wet);wet.gain.value=(!bypassed&&selected==='echo')?mix*.6:mix*.12;
+ }
+ dry.connect(sum);wet.connect(sum);
+ const comp=track(ctx.createDynamicsCompressor());comp.threshold.value=-19;comp.knee.value=20;comp.ratio.value=3.5;comp.attack.value=.006;comp.release.value=.18;sum.connect(comp);
+ const master=track(ctx.createGain());master.gain.value=muted?0:(+$('outputGain').value/100)*1.6;comp.connect(master);
+ const analyserOut=track(ctx.createAnalyser());analyserOut.fftSize=1024;master.connect(analyserOut);nodes.outAnalyser=analyserOut;
+ master.connect(ctx.destination);
+}
+function choosePreset(btn){selected=btn.dataset.preset;document.querySelectorAll('#presets .preset').forEach(b=>b.classList.toggle('active',b===btn));if(active)build()}
+function chooseAccent(btn){accent=btn.dataset.accent;document.querySelectorAll('#accents .preset').forEach(b=>b.classList.toggle('active',b===btn));if(active)build()}
+document.querySelectorAll('#presets .preset').forEach(b=>b.addEventListener('click',()=>choosePreset(b)));
+document.querySelectorAll('#accents .preset').forEach(b=>b.addEventListener('click',()=>chooseAccent(b)));
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('#presets .preset').forEach(x=>x.style.display=b.dataset.cat==='all'||x.dataset.cat===b.dataset.cat?'':'none')}));
+const rangeIds=['intensity','micGain','outputGain','bass','treble','fxMix'];
+function updateLabels(){
+ $('intensityVal').textContent=$('intensity').value+'%';$('micGainVal').textContent=(+$('micGain').value>0?'+':'')+$('micGain').value+' dB';$('outputGainVal').textContent=$('outputGain').value+'%';$('bassVal').textContent=$('bass').value+' dB';$('trebleVal').textContent=$('treble').value+' dB';$('fxMixVal').textContent=$('fxMix').value+'%';
+}
+rangeIds.forEach(id=>$(id).addEventListener('input',()=>{updateLabels();if(active)build()}));updateLabels();
+$('bypass').addEventListener('click',()=>{bypassed=!bypassed;$('bypass').textContent='Effect bypass: '+(bypassed?'ON':'OFF');$('bypass').classList.toggle('active',bypassed);if(active)build()});
+$('mute').addEventListener('click',()=>{muted=!muted;$('mute').textContent='Output: '+(muted?'MUTED':'ON');$('mute').classList.toggle('active',muted);if(active)build()});
+$('reset').addEventListener('click',()=>{$('intensity').value=80;$('micGain').value=6;$('outputGain').value=80;$('bass').value=0;$('treble').value=0;$('fxMix').value=25;selected='clean';accent='neutral';bypassed=false;muted=false;document.querySelectorAll('#presets .preset').forEach(b=>b.classList.toggle('active',b.dataset.preset==='clean'));document.querySelectorAll('#accents .preset').forEach(b=>b.classList.toggle('active',b.dataset.accent==='neutral'));$('bypass').textContent='Effect bypass: OFF';$('bypass').classList.remove('active');$('mute').textContent='Output: ON';$('mute').classList.remove('active');updateLabels();if(active)build()});
+async function start(){
+ try{
+  if(!navigator.mediaDevices?.getUserMedia)throw Error('Microphone access requires HTTPS and a supported browser.');
+  stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:$('echoCancel').checked,noiseSuppression:$('noise').checked,autoGainControl:$('autoGain').checked}});
+  ctx=new(window.AudioContext||window.webkitAudioContext)();await ctx.resume();
+  source=track(ctx.createMediaStreamSource(stream));active=true;build();setStatus(true,'Microphone connected · live processing');
+  $('message').textContent='Live audio is running. Speak and select a profile. If it sounds distorted, lower Mic input gain or Output level.';
+  animate();
+ }catch(e){active=false;setStatus(false,'Microphone not connected');$('message').textContent=e.name==='NotAllowedError'?'Microphone permission was denied. Allow microphone access in Safari settings and reload.':(e.message||'Could not start microphone.')}
+}
+function rms(analyser){if(!analyser)return 0;let a=new Uint8Array(analyser.fftSize);analyser.getByteTimeDomainData(a);let s=0;for(let v of a){let x=(v-128)/128;s+=x*x}return Math.sqrt(s/a.length)}
+function animate(){
+ const canvas=$('wave'),c=canvas.getContext('2d');let inA=nodes.inAnalyser,outA=nodes.outAnalyser;
+ function draw(){
+  if(!active)return;
+  const w=canvas.clientWidth,h=canvas.clientHeight,dpr=Math.min(devicePixelRatio||1,2);
+  if(canvas.width!==Math.round(w*dpr)||canvas.height!==Math.round(h*dpr)){canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+  c.setTransform(dpr,0,0,dpr,0,0);c.clearRect(0,0,w,h);c.strokeStyle='#293956';c.lineWidth=1;c.beginPath();c.moveTo(0,h/2);c.lineTo(w,h/2);c.stroke();
+  const data=new Uint8Array(inA.fftSize);inA.getByteTimeDomainData(data);c.beginPath();c.lineWidth=2;c.strokeStyle='#9a8cff';
+  for(let i=0;i<data.length;i++){let x=i/(data.length-1)*w,y=h/2+(data[i]-128)/128*h*.39;if(i===0)c.moveTo(x,y);else c.lineTo(x,y)}c.stroke();
+  const iv=Math.min(100,Math.round(rms(inA)*250)),ov=Math.min(100,Math.round(rms(outA)*220));
+  $('inBar').style.width=iv+'%';$('outBar').style.width=ov+'%';$('inText').textContent=iv+'%';$('outText').textContent=ov+'%';
+  raf=requestAnimationFrame(draw);
+ }
+ draw();
+}
+async function stop(){
+ active=false;cancelAnimationFrame(raf);disconnect();if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;source=null;
+ if(ctx){await ctx.close();ctx=null}setStatus(false,'Microphone not connected');$('message').textContent='Studio stopped. Your microphone is disconnected.';$('inBar').style.width='0%';$('outBar').style.width='0%';$('inText').textContent='0%';$('outText').textContent='0%';
+}
+$('start').addEventListener('click',start);$('stop').addEventListener('click',stop);
+['noise','echoCancel','autoGain'].forEach(id=>$(id).addEventListener('change',()=>{if(active)$('message').textContent='Restart the studio for microphone input changes to take effect.'}));
+window.addEventListener('pagehide',()=>{active=false;stream?.getTracks().forEach(t=>t.stop())});
+})();
+</script>
+</body></html>
